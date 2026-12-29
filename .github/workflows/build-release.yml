@@ -23,7 +23,7 @@ jobs:
   build-mac:
     name: Build macOS DMG Client (Apple Silicon & Intel)
     if: github.event.inputs.target == 'mac-only' || github.event.inputs.target == 'both' || github.event_name == 'push'
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 30
 
     steps:
