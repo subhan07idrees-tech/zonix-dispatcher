@@ -1820,6 +1820,13 @@ function registerIPC() {
       show: true
     });
 
+    const captureUA = generateStableUA();
+    captureWindow.webContents.setUserAgent(captureUA);
+    captureWindow.webContents.on('did-create-window', (childWindow) => {
+      childWindow.webContents.setUserAgent(captureUA);
+    });
+    console.log(`[ZONIX Main] Capture window User-Agent locked: ${captureUA}`);
+
     captureWindow.webContents.on('did-fail-load', (ev, code, desc, url, isMain) => {
       if (isMain && code !== -3) {
         console.warn(`[ZONIX Main] Capture window load failed (${code} ${desc}): ${url}`);
@@ -2062,6 +2069,11 @@ function registerIPC() {
     });
 
     // Save final captured state (including final localStorage) to the database on close
+    if (serializedCookies.length === 0 && (!lastCapturedLocalStorage || lastCapturedLocalStorage === '{}')) {
+      console.log(`[ZONIX Main] Skipping final cookie save for user ${targetUserId}: capture window closed with empty session.`);
+      return { success: true, cookies: [], localStorageData: '{}', targetDomain };
+    }
+
     try {
       await zonixFetch(`${CONFIG.BACKEND_URL}/api/cookies/store`, {
         method: 'POST',

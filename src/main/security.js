@@ -2,6 +2,7 @@ const { session, net } = require('electron');
 
 class SecurityEngine {
   constructor() {
+    this.interceptedSessionObjects = new WeakSet();
     this.interceptedSessions = new Map();
     this.TELEMETRY_DOMAINS = [
       '*://bam.nr-data.net/*',
@@ -34,8 +35,9 @@ class SecurityEngine {
   }
 
   applyInterceptors(targetSession, orgId, sessionId, proxyManager) {
-    if (this.interceptedSessions.has(targetSession.id)) {
-      console.log(`[Security] Interceptors already applied to session ${targetSession.id}`);
+    if (!targetSession) return;
+    if (this.interceptedSessionObjects.has(targetSession)) {
+      console.log(`[Security] Interceptors already applied to session (${sessionId || 'unknown'})`);
       return;
     }
 
@@ -44,13 +46,14 @@ class SecurityEngine {
     this.applyFingerprintConsistencyHeaders(targetSession, orgId);
     this.applySecureResponseHeaders(targetSession);
 
-    this.interceptedSessions.set(targetSession.id, {
+    this.interceptedSessionObjects.add(targetSession);
+    this.interceptedSessions.set(sessionId || `sess_${Date.now()}`, {
       orgId,
       sessionId,
       appliedAt: Date.now()
     });
 
-    console.log(`[Security] All zero-leak security interceptors locked for org ${orgId}, session ${targetSession.id}`);
+    console.log(`[Security] All zero-leak security interceptors locked for org ${orgId}, session ${sessionId || 'unknown'}`);
   }
 
   applyZeroLeakMasterFilter(targetSession, sessionId, proxyManager) {

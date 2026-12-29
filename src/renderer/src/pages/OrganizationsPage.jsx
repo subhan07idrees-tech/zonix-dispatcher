@@ -31,7 +31,12 @@ function OrgModal({ org, onClose, onSave, user }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    await onSave(form);
+    await onSave({
+      ...form,
+      maxUsers: Math.max(1, parseInt(form.maxUsers, 10) || 1),
+      maxSessions: Math.max(1, parseInt(form.maxSessions, 10) || 1),
+      maxTabs: Math.max(1, parseInt(form.maxTabs, 10) || 1)
+    });
     setLoading(false);
   };
 
@@ -93,8 +98,11 @@ function OrgModal({ org, onClose, onSave, user }) {
                 <input
                   type="number"
                   min="1"
+                  max="1000"
                   value={form.maxUsers}
-                  onChange={(e) => setForm({ ...form, maxUsers: parseInt(e.target.value, 10) || 1 })}
+                  onChange={(e) =>
+                    setForm({ ...form, maxUsers: e.target.value === '' ? '' : parseInt(e.target.value, 10) })
+                  }
                   className="zx-input w-full text-xs font-mono tabular-nums"
                   disabled={!isSuperAdmin}
                   required
@@ -107,8 +115,11 @@ function OrgModal({ org, onClose, onSave, user }) {
                 <input
                   type="number"
                   min="1"
+                  max="500"
                   value={form.maxSessions}
-                  onChange={(e) => setForm({ ...form, maxSessions: parseInt(e.target.value, 10) || 1 })}
+                  onChange={(e) =>
+                    setForm({ ...form, maxSessions: e.target.value === '' ? '' : parseInt(e.target.value, 10) })
+                  }
                   className="zx-input w-full text-xs font-mono tabular-nums"
                   disabled={!isSuperAdmin}
                   required
@@ -121,8 +132,11 @@ function OrgModal({ org, onClose, onSave, user }) {
                 <input
                   type="number"
                   min="1"
+                  max="100"
                   value={form.maxTabs}
-                  onChange={(e) => setForm({ ...form, maxTabs: parseInt(e.target.value, 10) || 1 })}
+                  onChange={(e) =>
+                    setForm({ ...form, maxTabs: e.target.value === '' ? '' : parseInt(e.target.value, 10) })
+                  }
                   className="zx-input w-full text-xs font-mono tabular-nums"
                   disabled={!isSuperAdmin}
                   required
@@ -256,7 +270,7 @@ export default function OrganizationsPage() {
 
   const fetchOrganizations = async () => {
     try {
-      const res = await authFetch('/organizations');
+      const res = await authFetch('/organizations', { skipCache: true });
       const data = await res.json();
       setOrganizations(data.organizations || []);
     } catch (err) {
@@ -277,24 +291,32 @@ export default function OrganizationsPage() {
 
   const handleSave = async (form) => {
     try {
-      if (editingOrg) {
-        await authFetch(`/organizations/${editingOrg.id}`, {
-          method: 'PUT',
-          body: JSON.stringify(form)
-        });
-        showToast('Organization updated', 'ok');
-      } else {
-        await authFetch('/organizations', {
-          method: 'POST',
-          body: JSON.stringify(form)
-        });
-        showToast('Organization created', 'ok');
+      const res = editingOrg
+        ? await authFetch(`/organizations/${editingOrg.id}`, {
+            method: 'PUT',
+            body: JSON.stringify(form)
+          })
+        : await authFetch('/organizations', {
+            method: 'POST',
+            body: JSON.stringify(form)
+          });
+
+      if (!res.ok) {
+        let errMsg = 'Failed to save organization';
+        try {
+          const errData = await res.json();
+          errMsg = errData.details?.[0]?.msg || errData.error || errMsg;
+        } catch {}
+        showToast(errMsg, 'err');
+        return;
       }
+
+      showToast(editingOrg ? 'Organization updated' : 'Organization created', 'ok');
       setShowModal(false);
       setEditingOrg(null);
-      fetchOrganizations();
+      await fetchOrganizations();
     } catch (err) {
-      showToast('Error saving organization', 'err');
+      showToast(err.message || 'Error saving organization', 'err');
     }
   };
 

@@ -257,7 +257,7 @@ function UserModal({ user, orgId, onClose, onSave }) {
 }
 
 export default function UsersPage() {
-  const { authFetch, user: currentUser, showConfirm } = useAuth();
+  const { authFetch, user: currentUser, showConfirm, showAlert } = useAuth();
   const { showToast, copyToClipboard } = useToast();
 
   const [users, setUsers] = useState([]);
@@ -339,6 +339,15 @@ export default function UsersPage() {
       });
       const data = await res.json();
       if (!res.ok) {
+        if (data.code === 'USER_LIMIT_REACHED' || (data.error || '').toLowerCase().includes('user limit reached')) {
+          setShowInviteModal(false);
+          showAlert(
+            data.error || 'User limit reached. Please contact your admin to create more users.',
+            'User Limit Reached',
+            'warning'
+          );
+          return;
+        }
         showToast(data.error || 'Failed to send invite', 'err');
         return;
       }
@@ -400,6 +409,16 @@ export default function UsersPage() {
 
       if (!res.ok) {
         const errorData = await res.json();
+        if (errorData.code === 'USER_LIMIT_REACHED' || (errorData.error || '').toLowerCase().includes('user limit reached')) {
+          setShowModal(false);
+          setEditingUser(null);
+          showAlert(
+            errorData.error || 'User limit reached. Please contact your admin to create more users.',
+            'User Limit Reached',
+            'warning'
+          );
+          return;
+        }
         showToast(errorData.error || 'Failed to save user', 'err');
         return;
       }
@@ -493,6 +512,25 @@ export default function UsersPage() {
 
   const dispatchers = users.filter((u) => u.role !== 'SUPER_ADMIN');
   const totalAllocatedTabs = users.reduce((acc, u) => acc + (u.maxTabs || 0), 0);
+  const selectedOrgObj = orgs.find((o) => o.id === selectedOrg);
+  const orgMaxUsers = selectedOrgObj?.maxUsers ?? null;
+  const activePendingInvitesCount = pendingInvites.filter(
+    (inv) => inv.status === 'PENDING' && (!inv.expiresAt || new Date(inv.expiresAt) > new Date())
+  ).length;
+
+  const guardUserLimit = (includePendingInvites = false) => {
+    if (orgMaxUsers === null) return true;
+    const usedSeats = users.length + (includePendingInvites ? activePendingInvitesCount : 0);
+    if (usedSeats >= orgMaxUsers) {
+      showAlert(
+        `This organization has reached its maximum limit of ${orgMaxUsers} user(s). Please contact your admin to create more users.`,
+        'User Limit Reached',
+        'warning'
+      );
+      return false;
+    }
+    return true;
+  };
 
   return (
     <div className="space-y-5">
@@ -514,6 +552,11 @@ export default function UsersPage() {
             <h2 className="text-[15px] leading-[24px] font-semibold text-ink">
               Dispatchers
             </h2>
+            {orgMaxUsers !== null && (
+              <span className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded bg-surface-2 border border-line text-ink-2">
+                {users.length} / {orgMaxUsers} users
+              </span>
+            )}
             {orgs.length > 1 && (
               <select
                 value={selectedOrg}
@@ -532,7 +575,10 @@ export default function UsersPage() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setShowInviteModal(true)}
+              onClick={() => {
+                if (!guardUserLimit(true)) return;
+                setShowInviteModal(true);
+              }}
               className="zx-btn-secondary text-xs"
             >
               <Mail className="w-4 h-4" strokeWidth={1.5} />
@@ -541,6 +587,7 @@ export default function UsersPage() {
             <button
               type="button"
               onClick={() => {
+                if (!guardUserLimit(false)) return;
                 setEditingUser(null);
                 setShowModal(true);
               }}

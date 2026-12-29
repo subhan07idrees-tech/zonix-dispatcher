@@ -518,7 +518,26 @@ try {
       });
     };
 
-    console.log('[ZONIX FP] Timezone fingerprint protection active');
+    const nyOffsetFmt = new originalDateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      timeZoneName: 'shortOffset'
+    });
+    Date.prototype.getTimezoneOffset = function() {
+      try {
+        const parts = nyOffsetFmt.formatToParts(this);
+        const tzPart = parts.find(p => p.type === 'timeZoneName');
+        const match = tzPart && tzPart.value.match(/GMT([+-])(\d+)(?::(\d+))?/);
+        if (match) {
+          const sign = match[1] === '-' ? 1 : -1;
+          const hrs = parseInt(match[2], 10);
+          const mins = parseInt(match[3] || '0', 10);
+          return sign * (hrs * 60 + mins);
+        }
+      } catch (e) {}
+      return 300; // EST fallback (UTC-5)
+    };
+
+    console.log('[ZONIX FP] Timezone fingerprint protection active (Intl + getTimezoneOffset)');
   } catch (err) {
     console.error('[ZONIX FP] Timezone override failed:', err.message);
   }

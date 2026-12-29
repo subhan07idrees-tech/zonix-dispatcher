@@ -812,110 +812,182 @@
       background: #B91C1C;
     }
 
-    /* Smart Quick Email Drawer & Toolbar */
+    /* Smart Quick Email Drawer & Toolbar — Machined Executive Style */
     .header-btn.email-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      height: 26px;
       padding: 0 10px;
-      font-weight: 500;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--dp-ink);
+      background: var(--dp-btn-bg);
+      border: 1px solid var(--dp-btn-border);
+      border-radius: 6px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    html.dark .header-btn.email-btn {
+      background: #141925;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #E5EAF3;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.35);
     }
     .header-btn.email-btn:hover {
       background: var(--dp-btn-hover);
-      border-color: var(--dp-logo-cobalt);
+      border-color: var(--dp-ink-3);
+      color: var(--dp-ink);
+    }
+    html.dark .header-btn.email-btn:hover {
+      background: #1B2233;
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+    .header-btn.email-btn.rail-open {
+      background: #111827;
+      border-color: #111827;
+      color: #FFFFFF;
+    }
+    html.dark .header-btn.email-btn.rail-open {
+      background: #E5EAF3;
+      border-color: #E5EAF3;
+      color: #0A0D14;
+    }
+    .header-btn.email-btn .email-kbd-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(128, 128, 128, 0.14);
+      color: var(--dp-ink-2);
+      margin-left: 1px;
+    }
+    .header-btn.email-btn.rail-open .email-kbd-hint {
+      background: rgba(128, 128, 128, 0.25);
+      color: inherit;
     }
     .email-status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #EAB308;
-      transition: background-color 0.2s, box-shadow 0.2s;
+      background: #D97706;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
     }
     .email-status-dot.connected {
       background: #10B981;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
     }
 
-    /* ── Bespoke Executive Quick Email Dispatcher Deck ── */
+    /* Non-blocking docked shift for webview container */
+    #webviewContainer {
+      transition: margin-right 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #webviewContainer.email-rail-open {
+      margin-right: 424px;
+    }
+
+    /* ── Machined Non-Blocking Right-Docked Email Rail ── */
     .email-drawer-overlay {
       position: fixed;
       top: 44px;
       bottom: 0;
       right: 0;
-      left: 0;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      left: auto;
+      width: 424px;
+      max-width: 92vw;
+      background: transparent;
       z-index: 999;
-      display: none;
-      opacity: 0;
-      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      display: block;
+      visibility: hidden;
+      transition: visibility 0.22s ease;
     }
     .email-drawer-overlay.active {
-      display: block;
-      opacity: 1;
+      visibility: visible;
     }
     .email-drawer {
       position: absolute;
       top: 0;
       bottom: 0;
       right: 0;
-      width: 470px;
-      max-width: 92vw;
-      background: var(--dp-bg);
-      border-left: 1px solid var(--dp-line);
-      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.4), inset 1px 0 0 rgba(255, 255, 255, 0.04);
+      width: 100%;
+      background: #FFFFFF;
+      border-left: 1px solid #E2E5EC;
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
+      pointer-events: auto;
       transform: translateX(100%);
-      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
     html.dark .email-drawer {
-      background: #0B0E17;
+      background: #0B0E15;
       border-left: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: -20px 0 54px rgba(0, 0, 0, 0.65), inset 1px 0 0 rgba(255, 255, 255, 0.06);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
     }
     .email-drawer-overlay.active .email-drawer {
       transform: translateX(0);
     }
 
     .email-drawer-header {
-      padding: 16px 18px 12px 18px;
-      background: var(--dp-header-bg);
-      border-bottom: 1px solid var(--dp-line);
+      padding: 12px 16px 10px 16px;
+      background: #FAFBFD;
+      border-bottom: 1px solid #E6E9F0;
       flex-shrink: 0;
     }
     html.dark .email-drawer-header {
-      background: #0E121E;
+      background: #0F131D;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .email-drawer-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
     .email-drawer-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--dp-ink);
+      min-width: 0;
     }
     .email-title-icon-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(36, 71, 214, 0.22) 0%, rgba(13, 26, 80, 0.4) 100%);
-      border: 1px solid rgba(72, 105, 238, 0.3);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: #0F172A;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 14px rgba(36, 71, 214, 0.2);
       flex-shrink: 0;
+    }
+    html.dark .email-title-icon-badge {
+      background: #161C2A;
+      border-color: rgba(255, 255, 255, 0.09);
+      color: #E2E8F0;
+    }
+    .email-sender-pill {
+      font-size: 10.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--dp-ink-2);
+      background: rgba(128, 128, 128, 0.08);
+      border: 1px solid var(--dp-line);
+      border-radius: 4px;
+      padding: 2px 6px;
+      max-width: 175px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .email-live-telemetry-badge {
       display: inline-flex;
@@ -1180,38 +1252,229 @@
       font-weight: 700;
     }
 
-    /* Executive High-Contrast Send Button */
+    /* Solid High-Contrast Executive Action Button (No Generic Glow Gradient) */
     .email-primary-btn {
       width: 100%;
-      padding: 11px 16px;
-      background: linear-gradient(180deg, #3B5BFF 0%, #2447D6 100%);
+      padding: 9px 14px;
+      background: #111827;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
-      font-size: 13px;
+      border: 1px solid #111827;
+      border-radius: 7px;
+      font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 16px -2px rgba(36, 71, 214, 0.45);
-      transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-      margin-top: 12px;
+      gap: 7px;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+      margin-top: 8px;
+    }
+    html.dark .email-primary-btn {
+      background: #F1F5F9;
+      color: #090D16;
+      border-color: #F1F5F9;
     }
     .email-primary-btn:hover {
-      box-shadow: 0 6px 20px -2px rgba(36, 71, 214, 0.6);
-      transform: translateY(-1px);
+      background: #1F2937;
+      border-color: #1F2937;
     }
-    .email-primary-btn:active {
-      transform: translateY(0);
+    html.dark .email-primary-btn:hover {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
     }
     .email-primary-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
+    }
+    .email-secondary-btn {
+      padding: 9px 12px;
+      background: transparent;
+      color: var(--dp-ink-2);
+      border: 1px solid var(--dp-line);
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .email-secondary-btn:hover {
+      background: var(--dp-btn-hover);
+      color: var(--dp-ink);
+      border-color: var(--dp-ink-3);
+    }
+
+    /* Sticky Compose Footer */
+    .email-sticky-footer {
+      padding: 10px 16px 12px 16px;
+      border-top: 1px solid #E6E9F0;
+      background: #FAFBFD;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html.dark .email-sticky-footer {
+      background: #0F131D;
+      border-top-color: rgba(255, 255, 255, 0.07);
+    }
+    .email-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .email-footer-actions .email-primary-btn {
+      margin-top: 0;
+      flex: 1;
+    }
+
+    /* Compact Load Lane Summary Strip & Counter-Offer Chips */
+    .lane-summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      margin-bottom: 10px;
+    }
+    html.dark .lane-summary-strip {
+      background: #101521;
+      border-color: rgba(255, 255, 255, 0.07);
+    }
+    .lane-summary-text {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--dp-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .lane-summary-text .lane-rate {
+      color: #10B981;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    .lane-summary-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .chip-btn {
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--dp-line);
+      background: transparent;
+      color: var(--dp-ink-2);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      white-space: nowrap;
+    }
+    .chip-btn:hover {
+      background: var(--dp-btn-hover);
+      color: var(--dp-ink);
+      border-color: var(--dp-ink-3);
+    }
+    .chip-btn.active {
+      background: #111827;
+      color: #FFFFFF;
+      border-color: #111827;
+    }
+    html.dark .chip-btn.active {
+      background: #E5EAF3;
+      color: #090D16;
+      border-color: #E5EAF3;
+    }
+    .template-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .counter-chips-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .dup-warn-banner {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: rgba(217, 119, 6, 0.1);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      color: #D97706;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    html.dark .dup-warn-banner {
+      color: #FBBF24;
+    }
+    .sent-log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--dp-line);
+      background: rgba(128, 128, 128, 0.03);
+      margin-bottom: 7px;
+    }
+    .sent-log-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .sent-log-to {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dp-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sent-log-sub {
+      font-size: 11px;
+      color: var(--dp-ink-2);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sig-box {
+      border: 1px solid var(--dp-line);
+      border-radius: 7px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      background: rgba(128, 128, 128, 0.02);
+    }
+    .tab-rename-input {
+      width: 110px;
+      font-size: 11px;
+      font-family: inherit;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid var(--dp-ink-3);
+      background: var(--dp-bg);
+      color: var(--dp-ink);
+      outline: none;
     }
 
     .email-danger-btn {
@@ -1597,13 +1860,14 @@
     <!-- Right Controls -->
     <div class="control-section">
       <!-- Quick Email Button -->
-      <button class="header-btn email-btn" id="emailToggleBtn" title="Quick Email Broker (Alt+E)">
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="header-btn email-btn" id="emailToggleBtn" title="Broker Mail Panel (Alt+E)">
+        <span class="email-status-dot" id="emailStatusDot"></span>
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <rect width="20" height="16" x="2" y="4" rx="2"></rect>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
         </svg>
-        <span class="email-status-dot" id="emailStatusDot"></span>
-        <span id="emailBtnLabel">Email</span>
+        <span id="emailBtnLabel">Mail</span>
+        <span class="email-kbd-hint">Alt+E</span>
       </button>
 
       <!-- Viewport Zoom Control Group -->
@@ -1792,95 +2056,68 @@
         <div class="email-drawer-title-row">
           <div class="email-drawer-title">
             <div class="email-title-icon-badge">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#4869EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
             </div>
-            <span>Quick Email Dispatch</span>
-            <span class="email-live-telemetry-badge">
-              <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#10B981;box-shadow:0 0 6px #10B981;"></span>
-              AUTO-SYNC
-            </span>
+            <span>Broker Mail</span>
+            <span id="headerSenderPill" class="email-sender-pill" title="Active sender account">Not connected</span>
           </div>
-          <button id="emailDrawerCloseBtn" class="email-close-btn" type="button" title="Close Drawer (Esc)">✕</button>
+          <button id="emailDrawerCloseBtn" class="email-close-btn" type="button" title="Close Panel (Esc)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
         </div>
         
         <!-- Drawer Navigation Tabs -->
         <div class="email-drawer-tabs">
           <button class="email-tab-btn active" type="button" data-tab="sendTab">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            <span>Quick Dispatch</span>
+            <span>Compose</span>
+          </button>
+          <button class="email-tab-btn" type="button" data-tab="sentTab">
+            <span>Sent <span id="sentCountBadge" style="opacity:0.65;font-size:10px;">0</span></span>
           </button>
           <button class="email-tab-btn" type="button" data-tab="templatesTab">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
             <span>Templates</span>
           </button>
           <button class="email-tab-btn" type="button" data-tab="connectTab">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Google Accounts</span>
+            <span>Accounts</span>
           </button>
         </div>
       </div>
 
       <!-- Drawer Body -->
       <div class="email-drawer-body">
-        <!-- TAB 1: QUICK SEND -->
+        <!-- TAB 1: COMPOSE -->
         <div id="sendTab" class="email-tab-content active">
           <!-- Disconnected Warning Banner -->
           <div id="emailNotConnectedBanner" class="email-alert-banner" style="display:none;">
-            <div class="email-alert-icon">⚠️</div>
+            <div class="email-alert-icon">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
             <div class="email-alert-text">
-              <strong>Gmail not connected.</strong> Connect your Gmail to send emails directly to brokers.
+              <strong>Gmail not connected.</strong> Link an account to send emails directly.
             </div>
             <button id="bannerConnectBtn" class="email-mini-btn" type="button">Connect</button>
           </div>
 
-          <!-- Live DAT Auto-Detection Banner -->
-          <div id="datSyncBanner" class="dat-sync-banner">
-            <div class="dat-sync-left">
-              <div class="dat-sync-pulse-dot" id="datSyncDot"></div>
-              <div class="dat-sync-info">
-                <div class="dat-sync-title" id="datSyncTitle">⚡ Click any load on DAT to auto-detect</div>
-                <div class="dat-sync-details" id="datSyncDetails">Auto-syncs broker email, origin, destination, rate</div>
+          <!-- Compact Live DAT Lane Strip (keeps compose visible without scrolling) -->
+          <div id="datSyncBanner" class="lane-summary-strip">
+            <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
+              <div class="dat-sync-pulse-dot" id="datSyncDot" style="flex-shrink:0;"></div>
+              <div style="min-width:0;flex:1;">
+                <div class="lane-summary-text" id="datSyncTitle">Click any DAT load to sync</div>
+                <div style="display:none;" id="datSyncDetails"></div>
               </div>
             </div>
-            <button id="reDetectDatBtn" class="dat-sync-btn" type="button" title="Scan active DAT load">
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
-              </svg>
-              <span>Sync DAT</span>
-            </button>
-          </div>
-
-          <div class="email-form-group" id="fromAccountGroup" style="display:none;">
-            <label class="email-label">
-              <span>Send From</span>
-              <span class="text-xs text-muted">Active Google Account</span>
-            </label>
-            <select id="emailFromSelect" class="email-select"></select>
-          </div>
-
-          <div class="email-form-group">
-            <label class="email-label">
-              <span>Broker Email <span class="req">*</span></span>
-              <button id="pasteEmailBtn" class="email-link-btn" type="button">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:3px;display:inline-block;vertical-align:-1px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                Paste clipboard
-              </button>
-            </label>
-            <input type="email" id="emailToInput" class="email-input" placeholder="broker@logistics.com" autocomplete="off" />
-          </div>
-
-          <!-- Cohesive Inset Load Specifications Card -->
-          <div class="email-spec-card">
-            <div class="email-spec-header">
-              <span style="display:inline-flex;align-items:center;gap:6px;">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2447D6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                Load Telemetry
-              </span>
-              <span class="text-xs text-muted" style="text-transform:none;font-weight:400;">Auto-filled from DAT</span>
+            <div class="lane-summary-actions">
+              <button id="toggleSpecCardBtn" class="chip-btn" type="button" title="Edit load fields">Edit</button>
+              <button id="reDetectDatBtn" class="chip-btn" type="button" title="Re-scan active DAT load">Sync</button>
             </div>
+          </div>
+
+          <!-- Collapsible Load Specifications Card -->
+          <div id="loadSpecCard" class="email-spec-card" style="display:none;">
             <div class="email-form-row">
               <div class="email-form-group flex-1" style="margin-bottom:8px;">
                 <label class="email-label">Origin</label>
@@ -1898,51 +2135,98 @@
               </div>
               <div class="email-form-group flex-1" style="margin-bottom:0;">
                 <label class="email-label">Equipment</label>
-                <input type="text" id="emailEquipmentInput" class="email-input" placeholder="Equipment spec" />
+                <input type="text" id="emailEquipmentInput" class="email-input" placeholder="Dry Van, Reefer..." />
               </div>
+            </div>
+            <div class="counter-chips-row">
+              <span style="font-size:10.5px;color:var(--dp-ink-2);">Counter:</span>
+              <button type="button" class="chip-btn counter-bump-btn" data-bump="100">+$100</button>
+              <button type="button" class="chip-btn counter-bump-btn" data-bump="200">+$200</button>
+              <button type="button" class="chip-btn counter-bump-btn" data-bump="300">+$300</button>
+              <button type="button" class="chip-btn counter-bump-btn" data-bump="500">+$500</button>
             </div>
           </div>
 
+          <!-- Duplicate Broker Guard -->
+          <div id="duplicateBrokerWarn" class="dup-warn-banner">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span id="duplicateBrokerText">Already emailed this broker recently.</span>
+          </div>
+
+          <div class="email-form-group" id="fromAccountGroup" style="display:none;">
+            <label class="email-label">
+              <span>From</span>
+            </label>
+            <select id="emailFromSelect" class="email-select"></select>
+          </div>
+
           <div class="email-form-group">
-            <div class="flex-between">
-              <label class="email-label">Template</label>
-              <button id="manageTemplatesShortcutBtn" class="email-link-btn" type="button">Manage templates ↗</button>
+            <label class="email-label">
+              <span>To (Broker Email) <span class="req">*</span></span>
+              <button id="pasteEmailBtn" class="chip-btn" type="button">Paste</button>
+            </label>
+            <input type="email" id="emailToInput" class="email-input" placeholder="broker@logistics.com" autocomplete="off" />
+          </div>
+
+          <!-- 1-Click Template Chips + Synced Select -->
+          <div class="email-form-group" style="margin-bottom:10px;">
+            <div class="flex-between" style="margin-bottom:5px;">
+              <label class="email-label" style="margin-bottom:0;">Template</label>
+              <button id="manageTemplatesShortcutBtn" class="chip-btn" type="button">Manage</button>
             </div>
-            <select id="emailTemplateSelect" class="email-select">
+            <div id="templateQuickChips" class="template-chips-row"></div>
+            <select id="emailTemplateSelect" class="email-select" style="display:none;">
               <option value="">— Select Template —</option>
             </select>
           </div>
 
           <div class="email-form-group">
-            <div class="flex-between">
-              <label class="email-label">Subject</label>
-              <button id="clearSubjectBtn" class="email-link-btn" type="button">Clear</button>
+            <div class="flex-between" style="margin-bottom:4px;">
+              <label class="email-label" style="margin-bottom:0;">Subject</label>
+              <button id="clearSubjectBtn" class="chip-btn" type="button">Clear</button>
             </div>
             <input type="text" id="emailSubjectInput" class="email-input" placeholder="Load Inquiry..." />
           </div>
 
-          <div class="email-form-group">
-            <div class="flex-between">
-              <label class="email-label">Live Message Preview</label>
-              <button id="clearBodyBtn" class="email-link-btn" type="button">Clear</button>
+          <div class="email-form-group" style="margin-bottom:6px;">
+            <div class="flex-between" style="margin-bottom:4px;">
+              <label class="email-label" style="margin-bottom:0;">Message</label>
+              <div style="display:flex;gap:4px;">
+                <button id="toggleSigBtn" class="chip-btn" type="button">Signature</button>
+                <button id="clearBodyBtn" class="chip-btn" type="button">Clear</button>
+              </div>
             </div>
-            <textarea id="emailBodyInput" class="email-textarea" rows="6" placeholder="Email body..."></textarea>
+            <textarea id="emailBodyInput" class="email-textarea" rows="7" placeholder="Email body..."></textarea>
+
+            <!-- Collapsible Saved Signature -->
+            <div id="signatureConfigBox" class="sig-box" style="display:none;">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--dp-ink);cursor:pointer;">
+                  <input type="checkbox" id="sigEnabledCheck" />
+                  <span>Auto-append signature</span>
+                </label>
+                <span style="font-size:10px;color:var(--dp-ink-2);">Saved locally</span>
+              </div>
+              <textarea id="sigTextInput" class="email-textarea" rows="3" placeholder="Best regards,&#10;Your Name | Dispatch&#10;MC# 123456 | (555) 123-4567"></textarea>
+            </div>
           </div>
-
-          <div id="sendFeedback" class="email-feedback-box" style="display:none;"></div>
-
-          <button id="sendEmailSubmitBtn" class="email-primary-btn" type="button">
-            <span id="sendBtnSpinner" class="email-spinner" style="display:none;"></span>
-            <span id="sendBtnIcon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></span>
-            <span id="sendBtnText">Send via Gmail</span>
-            <kbd style="margin-left:auto;padding:2px 6px;border-radius:4px;font-size:10px;font-family:ui-monospace,monospace;font-weight:600;background:rgba(255,255,255,0.18);color:#FFFFFF;border:1px solid rgba(255,255,255,0.25);letter-spacing:0.02em;">Ctrl ↵</kbd>
-          </button>
         </div>
 
-        <!-- TAB 2: MY TEMPLATES -->
+        <!-- TAB 2: RECENT SENT LOG (SHIFT HISTORY) -->
+        <div id="sentTab" class="email-tab-content">
+          <div class="flex-between mb-2">
+            <span class="email-section-title text-sm" style="font-weight:600;">Shift Sent Log</span>
+            <button id="clearSentLogBtn" class="chip-btn" type="button">Clear history</button>
+          </div>
+          <div id="sentLogListContainer">
+            <div class="email-muted-text text-xs" style="padding:16px 0;text-align:center;">No emails sent yet this shift.</div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MY TEMPLATES -->
         <div id="templatesTab" class="email-tab-content">
           <div class="flex-between mb-2">
-            <span class="email-section-title text-sm" style="font-weight:700;">Saved Templates</span>
+            <span class="email-section-title text-sm" style="font-weight:600;">Saved Templates</span>
             <button id="newTemplateBtn" class="email-mini-btn" type="button">+ New Template</button>
           </div>
 
@@ -2050,6 +2334,23 @@
               <span>Verify &amp; Connect Gmail</span>
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Sticky Compose Footer (Always Visible on Compose Tab) -->
+      <div id="composeStickyFooter" class="email-sticky-footer">
+        <div id="sendFeedback" class="email-feedback-box" style="display:none;margin:0;"></div>
+        <div class="email-footer-actions">
+          <button id="copyEmailDraftBtn" class="email-secondary-btn" type="button" title="Copy Subject & Body">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyDraftLabel">Copy</span>
+          </button>
+          <button id="sendEmailSubmitBtn" class="email-primary-btn" type="button">
+            <span id="sendBtnSpinner" class="email-spinner" style="display:none;"></span>
+            <span id="sendBtnIcon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></span>
+            <span id="sendBtnText">Send Email</span>
+            <kbd style="margin-left:auto;padding:1px 5px;border-radius:4px;font-size:10px;font-family:ui-monospace,monospace;font-weight:500;opacity:0.75;border:1px solid currentColor;">Ctrl ↵</kbd>
+          </button>
         </div>
       </div>
     </div>
@@ -2301,7 +2602,52 @@
       const titleEl = document.createElement('span');
       titleEl.className = 'tab-title';
       titleEl.textContent = 'Connecting...';
+      titleEl.title = 'Double-click to rename tab';
       tabEl.appendChild(titleEl);
+
+      // Double-click to assign a custom lane/truck label (100% outer-chrome, zero DAT interaction)
+      titleEl.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        const tObj = tabs.find(t => t.id === id);
+        if (!tObj) return;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'tab-rename-input';
+        input.value = tObj.customTitle || titleEl.textContent;
+        input.placeholder = 'Lane / Truck label';
+        titleEl.style.display = 'none';
+        tabEl.insertBefore(input, titleEl);
+        input.focus();
+        input.select();
+
+        let committed = false;
+        const commit = (cancel = false) => {
+          if (committed) return;
+          committed = true;
+          if (!cancel) {
+            const val = input.value.trim();
+            tObj.customTitle = val || '';
+            if (val) {
+              titleEl.textContent = val;
+            } else {
+              try {
+                titleEl.textContent = wv.getTitle() || 'Active Session';
+              } catch {
+                titleEl.textContent = 'Active Session';
+              }
+            }
+          }
+          input.remove();
+          titleEl.style.display = '';
+        };
+
+        input.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') { ev.preventDefault(); commit(false); }
+          if (ev.key === 'Escape') { ev.preventDefault(); commit(true); }
+        });
+        input.addEventListener('blur', () => commit(false));
+        input.addEventListener('click', (ev) => ev.stopPropagation());
+      });
 
       const closeBtn = document.createElement('span');
       closeBtn.className = 'tab-close';
@@ -2615,11 +2961,13 @@
         attachLetterboxBlocker(wv);
         dismissOverlay();
 
-        try {
-          const pageTitle = wv.getTitle();
-          titleEl.textContent = pageTitle || new URL(wv.getURL()).hostname;
-        } catch(e) {
-          titleEl.textContent = 'Active Session';
+        if (!tabObj.customTitle) {
+          try {
+            const pageTitle = wv.getTitle();
+            titleEl.textContent = pageTitle || new URL(wv.getURL()).hostname;
+          } catch(e) {
+            titleEl.textContent = 'Active Session';
+          }
         }
       });
 
@@ -2628,7 +2976,9 @@
       });
 
       wv.addEventListener('page-title-updated', (e) => {
-        titleEl.textContent = e.title;
+        if (!tabObj.customTitle) {
+          titleEl.textContent = e.title;
+        }
         if (e.title && !e.title.toLowerCase().includes('connecting') && e.title !== 'about:blank') {
           dismissOverlay();
         }
@@ -3084,16 +3434,12 @@
 
             if (datSyncBanner) {
               datSyncBanner.classList.add('detected');
-              if (datSyncTitle) {
-                datSyncTitle.textContent = `⚡ ${data.origin || '?'} ➔ ${data.destination || '?'}`;
-              }
-              if (datSyncDetails) {
-                datSyncDetails.textContent = `${data.email || 'Email detected'} • ${data.equipment || 'Truck'} ${data.rate ? '• ' + data.rate : ''} ${data.companyName ? '• ' + data.companyName : ''}`;
-              }
+              updateLaneSummary();
             }
+            checkDuplicateBroker();
           } else if (isManual) {
-            if (datSyncDetails) {
-              datSyncDetails.textContent = 'No active load details found. Please click on a load row on DAT.';
+            if (datSyncTitle) {
+              datSyncTitle.textContent = 'No active load detected — click a load on DAT';
             }
           }
         } catch (err) {
@@ -3101,10 +3447,207 @@
         }
       }
 
+      const webviewContainerEl = document.getElementById('webviewContainer');
+      const composeStickyFooter = document.getElementById('composeStickyFooter');
+      const headerSenderPill = document.getElementById('headerSenderPill');
+      const loadSpecCard = document.getElementById('loadSpecCard');
+      const toggleSpecCardBtn = document.getElementById('toggleSpecCardBtn');
+      const templateQuickChips = document.getElementById('templateQuickChips');
+      const duplicateBrokerWarn = document.getElementById('duplicateBrokerWarn');
+      const duplicateBrokerText = document.getElementById('duplicateBrokerText');
+      const sentLogListContainer = document.getElementById('sentLogListContainer');
+      const sentCountBadge = document.getElementById('sentCountBadge');
+      const clearSentLogBtn = document.getElementById('clearSentLogBtn');
+      const copyEmailDraftBtn = document.getElementById('copyEmailDraftBtn');
+      const copyDraftLabel = document.getElementById('copyDraftLabel');
+      const toggleSigBtn = document.getElementById('toggleSigBtn');
+      const signatureConfigBox = document.getElementById('signatureConfigBox');
+      const sigEnabledCheck = document.getElementById('sigEnabledCheck');
+      const sigTextInput = document.getElementById('sigTextInput');
+
+      function updateLaneSummary() {
+        if (!datSyncTitle) return;
+        const o = (originInput?.value || '').trim();
+        const d = (destInput?.value || '').trim();
+        const r = (rateInput?.value || '').trim();
+        const eq = (equipmentInput?.value || '').trim();
+        if (!o && !d && !r && !eq) {
+          datSyncTitle.textContent = 'Click any DAT load to sync';
+          return;
+        }
+        const lanePart = (o || d) ? `${o || '?'} → ${d || '?'}` : 'Load detected';
+        const equipPart = eq ? ` · ${eq}` : '';
+        datSyncTitle.innerHTML = '';
+        const spanMain = document.createElement('span');
+        spanMain.textContent = lanePart + equipPart;
+        datSyncTitle.appendChild(spanMain);
+        if (r) {
+          const spanRate = document.createElement('span');
+          spanRate.className = 'lane-rate';
+          spanRate.textContent = r.startsWith('$') ? r : `$${r}`;
+          datSyncTitle.appendChild(spanRate);
+        }
+      }
+
+      // Shift Sent History (localStorage)
+      const SENT_LOG_KEY = 'zonix_dispatcher_sent_log_v1';
+      function getSentLog() {
+        try { return JSON.parse(localStorage.getItem(SENT_LOG_KEY) || '[]'); } catch { return []; }
+      }
+      function saveSentLog(list) {
+        try { localStorage.setItem(SENT_LOG_KEY, JSON.stringify(list.slice(0, 100))); } catch {}
+      }
+      function formatTimeAgo(ts) {
+        const mins = Math.floor((Date.now() - ts) / 60000);
+        if (mins < 1) return 'just now';
+        if (mins < 60) return `${mins}m ago`;
+        const hrs = Math.floor(mins / 60);
+        return hrs < 24 ? `${hrs}h ago` : `${Math.floor(hrs / 24)}d ago`;
+      }
+      function checkDuplicateBroker() {
+        if (!duplicateBrokerWarn || !duplicateBrokerText) return;
+        const email = (toInput?.value || '').trim().toLowerCase();
+        if (!email || !email.includes('@')) {
+          duplicateBrokerWarn.style.display = 'none';
+          return;
+        }
+        const twoHoursAgo = Date.now() - 2 * 60 * 60 * 1000;
+        const recent = getSentLog().find(item => (item.to || '').toLowerCase() === email && item.ts >= twoHoursAgo);
+        if (recent) {
+          duplicateBrokerText.textContent = `Already emailed ${formatTimeAgo(recent.ts)}${recent.lane ? ` (${recent.lane})` : ''}`;
+          duplicateBrokerWarn.style.display = 'flex';
+        } else {
+          duplicateBrokerWarn.style.display = 'none';
+        }
+      }
+      function renderSentLog() {
+        const list = getSentLog();
+        if (sentCountBadge) sentCountBadge.textContent = String(list.length);
+        if (!sentLogListContainer) return;
+        if (list.length === 0) {
+          sentLogListContainer.innerHTML = '<div class="email-muted-text text-xs" style="padding:18px 0;text-align:center;">No emails sent yet this shift.</div>';
+          return;
+        }
+        sentLogListContainer.innerHTML = '';
+        list.forEach((entry) => {
+          const row = document.createElement('div');
+          row.className = 'sent-log-item';
+          const meta = document.createElement('div');
+          meta.className = 'sent-log-meta';
+          const toDiv = document.createElement('div');
+          toDiv.className = 'sent-log-to';
+          toDiv.textContent = entry.to;
+          const subDiv = document.createElement('div');
+          subDiv.className = 'sent-log-sub';
+          subDiv.textContent = `${entry.lane || entry.subject || 'Inquiry'} · ${formatTimeAgo(entry.ts)}`;
+          meta.appendChild(toDiv);
+          meta.appendChild(subDiv);
+
+          const reuseBtn = document.createElement('button');
+          reuseBtn.type = 'button';
+          reuseBtn.className = 'chip-btn';
+          reuseBtn.textContent = 'Reuse';
+          reuseBtn.addEventListener('click', () => {
+            if (toInput) toInput.value = entry.to || '';
+            if (subjectInput) subjectInput.value = entry.subject || '';
+            if (bodyInput) bodyInput.value = entry.body || '';
+            userWantsCustomTemplate = true;
+            checkDuplicateBroker();
+            switchDrawerTab('sendTab');
+          });
+
+          row.appendChild(meta);
+          row.appendChild(reuseBtn);
+          sentLogListContainer.appendChild(row);
+        });
+      }
+
+      // Signature persistence
+      const SIG_ENABLED_KEY = 'zonix_dispatcher_sig_enabled';
+      const SIG_TEXT_KEY = 'zonix_dispatcher_sig_text';
+      if (sigEnabledCheck && sigTextInput) {
+        sigEnabledCheck.checked = localStorage.getItem(SIG_ENABLED_KEY) === '1';
+        sigTextInput.value = localStorage.getItem(SIG_TEXT_KEY) || '';
+        sigEnabledCheck.addEventListener('change', () => {
+          localStorage.setItem(SIG_ENABLED_KEY, sigEnabledCheck.checked ? '1' : '0');
+        });
+        sigTextInput.addEventListener('input', () => {
+          localStorage.setItem(SIG_TEXT_KEY, sigTextInput.value);
+        });
+      }
+      toggleSigBtn?.addEventListener('click', () => {
+        if (!signatureConfigBox) return;
+        const showing = signatureConfigBox.style.display !== 'none';
+        signatureConfigBox.style.display = showing ? 'none' : 'block';
+        toggleSigBtn.classList.toggle('active', !showing);
+      });
+
+      function buildFinalBody(rawBody) {
+        let out = (rawBody || '').trim();
+        if (sigEnabledCheck?.checked && sigTextInput?.value.trim()) {
+          const sig = sigTextInput.value.trim();
+          if (!out.endsWith(sig)) {
+            out = out ? `${out}\n\n${sig}` : sig;
+          }
+        }
+        return out;
+      }
+
+      // Toggle collapsible Load Telemetry inputs
+      toggleSpecCardBtn?.addEventListener('click', () => {
+        if (!loadSpecCard) return;
+        const showing = loadSpecCard.style.display !== 'none';
+        loadSpecCard.style.display = showing ? 'none' : 'block';
+        toggleSpecCardBtn.classList.toggle('active', !showing);
+      });
+
+      // Counter-offer bump chips (+$100 / +$200 / +$300 / +$500)
+      document.querySelectorAll('.counter-bump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const bump = Number(btn.getAttribute('data-bump') || 0);
+          if (!rateInput || !bump) return;
+          const num = parseFloat((rateInput.value || '').replace(/[^0-9.]/g, '')) || 0;
+          const next = num + bump;
+          rateInput.value = `$${next.toLocaleString('en-US')}`;
+          updateLaneSummary();
+          if (activeTemplate && !userWantsCustomTemplate) {
+            applyActiveTemplate();
+          }
+        });
+      });
+
+      // Copy Draft button
+      copyEmailDraftBtn?.addEventListener('click', async () => {
+        const subject = (subjectInput?.value || '').trim();
+        const body = buildFinalBody(bodyInput?.value || '');
+        const fullText = subject ? `Subject: ${subject}\n\n${body}` : body;
+        if (!fullText) return;
+        try {
+          await navigator.clipboard.writeText(fullText);
+          if (copyDraftLabel) {
+            copyDraftLabel.textContent = 'Copied';
+            setTimeout(() => { copyDraftLabel.textContent = 'Copy'; }, 1400);
+          }
+        } catch {}
+      });
+
+      clearSentLogBtn?.addEventListener('click', () => {
+        saveSentLog([]);
+        renderSentLog();
+        checkDuplicateBroker();
+      });
+
+      toInput?.addEventListener('input', checkDuplicateBroker);
+
       function openDrawer(tabName) {
         if (!overlay) return;
         overlay.classList.add('active');
+        webviewContainerEl?.classList.add('email-rail-open');
+        toggleBtn?.classList.add('rail-open');
         if (tabName) switchDrawerTab(tabName);
+        renderSentLog();
+        updateLaneSummary();
+        checkDuplicateBroker();
 
         // Auto-detect load info from the active DAT tab immediately
         detectLoadFromActiveTab();
@@ -3124,6 +3667,7 @@
             const match = trimmed.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
             if (match && toInput && !toInput.value.trim()) {
               toInput.value = match[0];
+              checkDuplicateBroker();
             }
           }).catch(() => {});
         }
@@ -3131,6 +3675,8 @@
 
       function closeDrawer() {
         if (overlay) overlay.classList.remove('active');
+        webviewContainerEl?.classList.remove('email-rail-open');
+        toggleBtn?.classList.remove('rail-open');
         if (drawerSyncInterval) {
           clearInterval(drawerSyncInterval);
           drawerSyncInterval = null;
@@ -3152,6 +3698,12 @@
         document.querySelectorAll('.email-tab-content').forEach(c => {
           c.classList.toggle('active', c.id === targetTabId);
         });
+        if (composeStickyFooter) {
+          composeStickyFooter.style.display = targetTabId === 'sendTab' ? 'flex' : 'none';
+        }
+        if (targetTabId === 'sentTab') {
+          renderSentLog();
+        }
       }
 
       // Event Listeners for drawer controls
@@ -3293,6 +3845,7 @@
 
       [originInput, destInput, rateInput, equipmentInput].forEach(inp => {
         inp?.addEventListener('input', () => {
+          updateLaneSummary();
           if (activeTemplate && !userWantsCustomTemplate) {
             applyActiveTemplate();
           }
@@ -3344,14 +3897,22 @@
 
             if (emailConnected) {
               statusDot?.classList.add('connected');
-              if (btnLabel) btnLabel.textContent = 'Email';
-              if (toggleBtn) toggleBtn.title = `Quick Email Broker • ${connectedAccounts.length} Connected Account(s) [Alt+E]`;
+              if (btnLabel) btnLabel.textContent = 'Mail';
+              if (toggleBtn) toggleBtn.title = `Broker Mail • ${connectedAccounts.length} Connected Account(s) [Alt+E]`;
               if (notConnectedBanner) notConnectedBanner.style.display = 'none';
+              if (headerSenderPill) {
+                headerSenderPill.textContent = connectedEmailAddress || 'Connected';
+                headerSenderPill.title = connectedEmailAddress || 'Active Gmail';
+              }
             } else {
               statusDot?.classList.remove('connected');
-              if (btnLabel) btnLabel.textContent = 'Connect Email';
-              if (toggleBtn) toggleBtn.title = 'Connect Gmail for Quick Email [Alt+E]';
+              if (btnLabel) btnLabel.textContent = 'Connect Mail';
+              if (toggleBtn) toggleBtn.title = 'Connect Gmail for Broker Mail [Alt+E]';
               if (notConnectedBanner) notConnectedBanner.style.display = 'flex';
+              if (headerSenderPill) {
+                headerSenderPill.textContent = 'Not connected';
+                headerSenderPill.title = 'No Gmail connected';
+              }
             }
 
             // Populate Send From Selector
@@ -3502,7 +4063,7 @@
         templates.forEach(t => {
           const opt = document.createElement('option');
           opt.value = t.id;
-          opt.textContent = `${t.name} ${t.isDefault ? '★ (Default)' : ''}`;
+          opt.textContent = `${t.name} ${t.isDefault ? '(Default)' : ''}`;
           templateSelect.appendChild(opt);
           if (t.isDefault) defaultTpl = t;
         });
@@ -3512,6 +4073,33 @@
           activeTemplate = defaultTpl;
           applyActiveTemplate();
         }
+        renderTemplateQuickChips();
+      }
+
+      function renderTemplateQuickChips() {
+        if (!templateQuickChips) return;
+        templateQuickChips.innerHTML = '';
+        if (templates.length === 0) {
+          const empty = document.createElement('span');
+          empty.style.cssText = 'font-size:11px;color:var(--dp-ink-2);';
+          empty.textContent = 'No saved templates yet';
+          templateQuickChips.appendChild(empty);
+          return;
+        }
+        templates.forEach(t => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip-btn' + (activeTemplate && activeTemplate.id === t.id ? ' active' : '');
+          chip.textContent = t.name;
+          chip.addEventListener('click', () => {
+            userWantsCustomTemplate = false;
+            activeTemplate = t;
+            if (templateSelect) templateSelect.value = t.id;
+            applyActiveTemplate();
+            renderTemplateQuickChips();
+          });
+          templateQuickChips.appendChild(chip);
+        });
       }
 
       function renderTemplatesList() {
@@ -3668,30 +4256,31 @@
       sendBtn?.addEventListener('click', async () => {
         const to = (toInput?.value || '').trim();
         const subject = (subjectInput?.value || '').trim();
-        const body = (bodyInput?.value || '').trim();
+        const rawBody = (bodyInput?.value || '').trim();
+        const body = buildFinalBody(rawBody);
         const fromEmail = emailFromSelect ? emailFromSelect.value : undefined;
 
         if (!emailConnected) {
-          showFeedback(sendFeedback, 'Please connect your Gmail account first (Tab 3).', 'error');
+          showFeedback(sendFeedback, 'Connect a Gmail account first under Accounts.', 'error');
           switchDrawerTab('connectTab');
           return;
         }
 
         if (!to || !to.includes('@')) {
-          showFeedback(sendFeedback, 'Please enter a valid broker email address.', 'error');
+          showFeedback(sendFeedback, 'Enter a valid broker email address.', 'error');
           toInput?.focus();
           return;
         }
 
         if (!subject || !body) {
-          showFeedback(sendFeedback, 'Subject and Body cannot be empty.', 'error');
+          showFeedback(sendFeedback, 'Subject and message cannot be empty.', 'error');
           return;
         }
 
         sendBtn.disabled = true;
         document.getElementById('sendBtnSpinner').style.display = 'inline-block';
         document.getElementById('sendBtnIcon').style.display = 'none';
-        document.getElementById('sendBtnText').textContent = 'Sending via Gmail...';
+        document.getElementById('sendBtnText').textContent = 'Sending...';
         sendFeedback.style.display = 'none';
 
         try {
@@ -3702,21 +4291,38 @@
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || 'Failed to send email');
 
-          showFeedback(sendFeedback, `✅ Email successfully sent to ${to}!`, 'success');
+          // Log to local shift history for duplicate-broker guard & quick reuse
+          const o = (originInput?.value || '').trim();
+          const d = (destInput?.value || '').trim();
+          const lane = (o || d) ? `${o || '?'} → ${d || '?'}` : '';
+          const log = getSentLog();
+          log.unshift({ to, subject, body: rawBody, lane, ts: Date.now() });
+          saveSentLog(log);
+          renderSentLog();
+
+          showFeedback(sendFeedback, `Sent to ${to}`, 'success');
+          setTimeout(() => {
+            if (sendFeedback && sendFeedback.classList.contains('success')) {
+              sendFeedback.style.display = 'none';
+            }
+          }, 3000);
+
           // Clear recipient and load inputs for next email
           toInput.value = '';
           originInput.value = '';
           destInput.value = '';
           rateInput.value = '';
           equipmentInput.value = '';
+          updateLaneSummary();
+          checkDuplicateBroker();
           if (activeTemplate) applyActiveTemplate();
         } catch (err) {
-          showFeedback(sendFeedback, `❌ ${err.message}`, 'error');
+          showFeedback(sendFeedback, err.message || 'Failed to send email', 'error');
         } finally {
           sendBtn.disabled = false;
           document.getElementById('sendBtnSpinner').style.display = 'none';
           document.getElementById('sendBtnIcon').style.display = 'inline';
-          document.getElementById('sendBtnText').textContent = 'Send via Gmail';
+          document.getElementById('sendBtnText').textContent = 'Send Email';
         }
       });
 
